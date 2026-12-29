@@ -6,6 +6,8 @@ Exact moment tests for optimal nested denominator selection and reverse greedy d
 
 [Read the preprint](nested-rational-approximation.pdf) · [LaTeX source](paper/main.tex) · [Reference tables](data/) · [Tests](tests/)
 
+[Zenodo record](https://zenodo.org/records/25764914) · Version DOI (v1.0.0): [10.5281/zenodo.25764914](https://doi.org/10.5281/zenodo.25764914) · Concept DOI (all versions): [10.5281/zenodo.25764913](https://doi.org/10.5281/zenodo.25764913)
+
 We compare the best ordering of n coalescing quadratic denominator factors with the optimum subset at each size. For positive fixed residues and distinct fixed offsets, the worst relative error has an integer power law. Its largest exponent over residues on every prescribed pool is floor((n-1)/3). Reverse greedy deletion can lose floor((n-1)/2) powers even when a bounded-loss ordering exists. The optimal exponent equals a degree deficit for interpolatory quadrature with unrestricted induced weights. A uniform comparison by finitely many moments handles near-cancellation, and a four-site example relates the loss to rational height.
 
 ## Quick start

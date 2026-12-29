@@ -11,6 +11,17 @@ date-released: 2026-12-29
 license: CC-BY-4.0
 repository-code: "https://github.com/gabrielguimaraessani/nested-rational-approximation"
 url: "https://github.com/gabrielguimaraessani/nested-rational-approximation"
+doi: "10.5281/zenodo.25764914"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25764914"
+    description: "Version DOI for release v1.0.0 on Zenodo"
+  - type: url
+    value: "https://zenodo.org/records/25764914"
+    description: "Zenodo record for release v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25764913"
+    description: "Concept DOI representing all versions on Zenodo"
 abstract: Exact moment tests for optimal nested denominator selection and reverse
   greedy deletion.
 keywords:
@@ -29,8 +40,9 @@ preferred-citation:
     orcid: https://orcid.org/0000-0001-6289-2233
   version: "1.0.0"
   license: CC-BY-4.0
-  url: "https://github.com/gabrielguimaraessani/nested-rational-approximation/tree/v1.0.0"
-  notes: Preprint, version 1.0.0, 2026-12-29. License CC-BY-4.0.
+  url: "https://doi.org/10.5281/zenodo.25764914"
+  doi: "10.5281/zenodo.25764914"
+  notes: "Preprint, version 1.0.0, 2026-12-29. License CC-BY-4.0. Zenodo record: https://zenodo.org/records/25764914. Version DOI (v1.0.0): 10.5281/zenodo.25764914. Concept DOI (all versions): 10.5281/zenodo.25764913."
 references:
 - type: unpublished
   title: Simultaneous Pole-Order Reduction in Rational Approximation
