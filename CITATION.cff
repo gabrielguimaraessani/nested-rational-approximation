@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: Please cite the accompanying preprint when using these results.
+type: software
+title: The Sharp Price of Nested Rational Approximation — reproducibility materials
+authors:
+- given-names: Gabriel Magalhães Nunes
+  family-names: Guimarães
+  orcid: https://orcid.org/0000-0001-6289-2233
+version: "1.0.0"
+date-released: 2026-12-29
+license: CC-BY-4.0
+repository-code: "https://github.com/gabrielguimaraessani/nested-rational-approximation"
+url: "https://github.com/gabrielguimaraessani/nested-rational-approximation"
+abstract: Exact moment tests for optimal nested denominator selection and reverse
+  greedy deletion.
+keywords:
+- rational approximation
+- prescribed poles
+- nested quadrature
+- greedy deletion
+- moment cancellation
+preferred-citation:
+  type: unpublished
+  title: The Sharp Price of Nested Rational Approximation
+  year: 2026
+  authors:
+  - given-names: Gabriel Magalhães Nunes
+    family-names: Guimarães
+    orcid: https://orcid.org/0000-0001-6289-2233
+  version: "1.0.0"
+  license: CC-BY-4.0
+  url: "https://github.com/gabrielguimaraessani/nested-rational-approximation/tree/v1.0.0"
+  notes: Preprint, version 1.0.0, 2026-12-29. License CC-BY-4.0.
+references:
+- type: unpublished
+  title: Simultaneous Pole-Order Reduction in Rational Approximation
+  year: 2026
+  version: "1.0.0"
+  doi: "10.5281/zenodo.25727427"
+  authors:
+  - given-names: Gabriel Magalhães Nunes
+    family-names: Guimarães
+    orcid: https://orcid.org/0000-0001-6289-2233

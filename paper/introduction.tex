@@ -1,0 +1,31 @@
+\section{One list for all budgets}
+Suppose a device can store a full list of factors but can afford to use
+only its first $k$ entries. The numerator may be recalculated for each
+$k$. A list is then useful to the extent that its prefixes reproduce the
+accuracy of independently optimized subsets. Even if all residues are
+positive and the offsets are known exactly, two budgets can favor
+incompatible subsets.
+
+The natural benchmark compares an ordering with the optimum at each
+cardinality, as in incremental optimization \cite{incremental}.
+Here the objective is an approximation error and the scale of interest
+is a collision of prescribed factors. Work on prescribed poles includes
+the two-interval problem of Peherstorfer and Yuditskii \cite{approx}.
+Reduction of prescribed pole orders is another related problem
+\cite{orders}. Our admissible denominators are subproducts of one
+given denominator, with no requirement that the refitted residues
+retain their original signs.
+
+The key observation is that the leading power of the uniform error can
+be computed by testing moments. The connection with the exactness of
+interpolatory quadrature is classical \cite{poz}. Nested quadrature on
+sample sets also uses nullspaces of Vandermonde matrices
+\cite{bos}. In our comparison only the original discrete measure must
+be positive. The induced quadrature weights may vanish or have either sign.
+We optimize the largest loss of degree over all proper sizes simultaneously.
+
+Theorem~\ref{thm:poles-sharp} determines the largest price of an optimal
+ordering. Theorem~\ref{thm:greedy} treats the rule that minimizes the next
+error at each deletion. The constructions work on any strictly ordered
+real offsets. Throughout, $n$ counts quadratic factors, each of which
+corresponds to a pair of poles.

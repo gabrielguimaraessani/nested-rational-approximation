@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,geometry,titlesec,needspace}
+\geometry{left=24mm,right=24mm,top=24mm,bottom=23mm,headheight=23pt,footskip=27pt}
+\definecolor{ink}{HTML}{172E46}
+\definecolor{sea}{HTML}{006E66}
+\definecolor{rust}{HTML}{AD4826}
+\definecolor{fog}{HTML}{E8F4F1}
+\definecolor{rulecol}{HTML}{B8CED6}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdfauthor={Gabriel Magalh\~aes Nunes Guimar\~aes},pdftitle={The Sharp Price of Nested Rational Approximation},pdfsubject={Version 1.0.0, 2026-12-29. License: CC BY 4.0},pdfkeywords={rational approximation, prescribed poles, nested quadrature, greedy deletion, moment cancellation}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}Nested rational approximation}
+\rhead{\sffamily\small Preprint \enspace / \enspace 29 December 2026}
+\lfoot{\sffamily\small G. M. N. Guimar\~aes}
+\cfoot{\sffamily\footnotesize 2026-12-29 / VERSION 1.0.0 / CC BY 4.0}
+\rfoot{\sffamily\small\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height 0.65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000
+\newtheoremstyle{blue}{8pt}{7pt}{\itshape}{}{\sffamily\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}}{\color{rust}\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{sea}}{\thesubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\sffamily\bfseries\color{sea}}{}{0em}{}
+\titlespacing*{\section}{0pt}{5pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\titlespacing*{\paragraph}{0pt}{6pt}{0.6em}
+
+\usepackage{caption}
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newcommand{\fig}[3]{\begin{center}\includegraphics[width=\linewidth]{#1}\captionof{figure}{#2}\label{#3}\end{center}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\thinspace#1}}
+\begin{document}\color{ink}
+{\color{rust}\sffamily\small\bfseries APPROXIMATION THEORY\par}
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{20}{24}\selectfont The Sharp Price of Nested\\Rational Approximation\par}
+\vspace{5pt}
+{\sffamily\bfseries Gabriel Magalh\~aes Nunes Guimar\~aes}\quad
+{\small\href{https://orcid.org/0000-0001-6289-2233}{ORCID 0000-0001-6289-2233}}
+\par\vspace{2pt}
+{\sffamily\small Version 1.0.0 \textperiodcentered{} 2026-12-29 \textperiodcentered{} \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\par\vspace{9pt}
+{\color{rulecol}\hrule height 0.8pt}
+\vspace{7pt}
+\begingroup\small
+\textbf{\sffamily\color{sea}Abstract.}\quad A rational approximant retains a subset of $n$ prescribed quadratic factors and refits its numerator to the original function. We ask how well one ordering can serve every subset size as the factors coalesce on a scale $\eta$. For fixed distinct offsets and positive residues the optimal worst relative error has the form $\eta^{-L}(C+O(\eta))$, with $C>0$. On every prescribed set of offsets the largest possible exponent is $\lfloor(n-1)/3\rfloor$. For reverse greedy deletion the sharp exponent is $\lfloor(n-1)/2\rfloor$, attained even when the best ordering has $L=0$. Rational offsets admit integer weights in both constructions. We also identify the optimal exponent with a degree deficit in interpolatory quadrature and quantify the effect of a perturbation in a four-factor example.
+\par\medskip
+\textbf{\sffamily\color{sea}Keywords.}\quad Rational approximation, prescribed poles, nested quadrature, greedy deletion, moment cancellation.
+\par\endgroup
+\vspace{7pt}
+{\color{rulecol}\hrule height 0.8pt}\medskip
+\input{introduction}
+\input{selection}
+\input{discussion}
+\paragraph{Computational materials.}
+The companion repository contains the scripts, reference tables and figure
+sources. The proofs are independent of the numerical diagnostics.
+\paragraph{Disclosure.}
+Generative AI assisted with mathematical derivations, exposition,
+code generation and checks. This preprint has not undergone independent peer review.
+\paragraph{License.}
+This manuscript and the accompanying code and data are released under the
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International license (CC BY 4.0)}.
+\input{references}
+\end{document}

@@ -1,0 +1,391 @@
+\section{The limiting problem for each subset}
+
+Fix $n\ge 2$, real numbers $r_1<\cdots<r_n$ and weights $a_i>0$, all
+independent of $\eta$. On $-2\le x\le 2$ put $y=1+x^2$ and let
+\[
+ f_\eta(x)=\sum_{i=1}^n \frac{a_i}{y+\eta r_i},
+ \qquad D_S(y)=\prod_{i\in S}(y+\eta r_i).
+\]
+Take $\eta>0$ sufficiently small that each factor is positive on $[1,5]$.
+For a nonempty proper subset $S$ of indices, let $k=|S|$ and define
+\[
+ E_\eta(S)=\inf_{\deg_x G<2k}
+ \left\|f_\eta-G(x)/D_S(1+x^2)\right\|_{\infty,[-2,2]},
+ \qquad E_{\eta,k}^*=\min_{|S|=k} E_\eta(S).
+\]
+Every numerator is fitted to the full target. Each error is positive
+because each omitted pole is genuine and the approximating space is
+finite dimensional. An ordering $\pi$ gives sets $S_k^\pi$ of its first
+$k$ indices. The price of nesting is
+\[
+ \mathcal R_\eta=\min_\pi\ \max_{1\le k<n}
+ \frac{E_\eta(S_k^\pi)}{E_{\eta,k}^*}.
+\]
+The minimum allows the ordering to depend on $\eta$.
+
+For $p_S(z)=\prod_{i\in S}(z-r_i)$ put
+\[
+ M_j(S)=\sum_{i=1}^n a_i r_i^j p_S(r_i),\qquad
+ \nu(S)=\min\{j\ge0:M_j(S)\ne0\}.
+\]
+This moment test has the same algebraic basis as the relation between
+interpolatory quadrature and quasi-orthogonality in
+\cite[Theorem 4.2]{poz}.
+The following comparison uses the actual uniform refit error.
+
+\begin{lemma}\label{lem:poles-dist}
+For every $S$ above,
+\[
+ 0\le \nu(S)\le\min(k,n-k-1),\qquad
+ E_\eta(S)=\eta^{k+\nu(S)}
+ \bigl(c(S)+O(\eta)\bigr),
+\]
+where $c(S)=|M_{\nu(S)}(S)|\,d_{k,\nu(S)}>0$ and
+\[
+ d_{k,j}=\operatorname{dist}_{\infty,[1/5,1]}
+ \bigl(t^{k+j+1},\operatorname{span}\{t,\ldots,t^k\}\bigr).
+\]
+The remainder is uniform over subsets for fixed sites and weights.
+\end{lemma}
+
+\begin{proof}
+If the first $k+1$ moments vanished, their linear combination with the
+coefficients of $p_S$ would give $\sum_i a_i p_S(r_i)^2=0$, impossible.
+Vanishing of the first $n-k$ moments would instead force all the
+nonzero masses $a_i p_S(r_i)$ on the complement to vanish by the
+Vandermonde determinant.
+
+Even averaging of $G$ cannot increase the error. An even trial numerator
+is precisely a polynomial of degree at most $k-1$ in $y$. Modulo this
+polynomial space, division by $y+\eta r_i$ gives
+\[
+ D_S f_\eta\equiv (-\eta)^k\sum_i
+       \frac{a_i p_S(r_i)}{y+\eta r_i}.
+\]
+Writing $j=\nu(S)$, the sum on the right equals
+$(-\eta)^j M_j(S)y^{-j-1}+O(\eta^{j+1})$ uniformly on $[1,5]$.
+The distance is taken with weight $1/D_S(y)=y^{-k}(1+O(\eta))$.
+The relative change of weights changes every distance by a factor
+$1+O(\eta)$, and in a fixed norm the distance is Lipschitz in its
+argument. Substituting $t=1/y$ gives $d_{k,j}$, positive by linear
+independence and finite dimensionality.
+\end{proof}
+
+\section{The optimal ordering and its worst possible loss}
+
+Let $m_k=\max_{|S|=k}\nu(S)$ and
+$c_k^*=\min\{c(S):|S|=k,\ \nu(S)=m_k\}$. Define
+\[
+ b(S)=m_{|S|}-\nu(S),\qquad L(\pi)=\max_{1\le k<n} b(S_k^\pi),
+ \qquad L=\min_\pi L(\pi).
+\]
+
+\begin{theorem}\label{thm:poles-sharp}
+For fixed sites and positive weights,
+\[
+ \mathcal R_\eta=\eta^{-L}\bigl(C_*+O(\eta)\bigr),\qquad
+ C_*=\min_{\pi:L(\pi)=L}
+ \ \max_{k:b(S_k^\pi)=L}\frac{c(S_k^\pi)}{c_k^*}.
+\]
+For every prescribed set of $n$ distinct real sites,
+\[
+ \boxed{\displaystyle \max_{a_1,\ldots,a_n>0}L
+             =\left\lfloor\frac{n-1}{3}\right\rfloor.}
+\]
+If the sites are rational, the maximum is attained by positive
+integer weights. The upper bound concerns the power of $\eta$.
+It gives no uniform bound on $C_*$ over all choices of the data.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:poles-dist} gives
+$E_{\eta,k}^*=\eta^{k+m_k}(c_k^*+O(\eta))$. The formula for $C_*$
+follows by successive finite maxima and minima. In particular,
+allowing a different ordering at every scale does not change $L$.
+
+\emph{Upper bound.}
+Write $\ell=\lfloor(n-1)/3\rfloor$. If every $m_k\le\ell$, every
+ordering suffices. Otherwise let $j$ be the first budget with
+$m_j\ge\ell+1$. Take an ordering through a $j$-set attaining $m_j$.
+All earlier losses in exponent are at most $\ell$. At every later
+budget $k$, the available functions include those at budget $j$ by
+multiplying a numerator by the extra factors. Hence
+$k+\nu(S_k^\pi)\ge j+m_j\ge2\ell+2$, since $m_j\le j$.
+But $k+m_k\le n-1\le3\ell+2$. Subtracting gives the bound at every
+later budget.
+
+\emph{Construction for the lower bound.}
+For $\ell=0$ the assertion follows at once. For $\ell\ge1$ first
+use the initial $N=3\ell+1$ sites. Identify a set of indices with its
+sites when writing products. Set
+\[
+ U=\{2,4,\ldots,2\ell\},\quad e=2\ell+2,\quad
+ V=U\cup\{e\},\quad K=\{1,\ldots,N\}\setminus V.
+\]
+Thus $|U|=\ell$, $|K|=2\ell$. We shall impose
+\[
+ M_j(U)=M_j(K)=0\quad(0\le j<\ell),\qquad
+ M_0(S)\ne0\quad(|S|=\ell,\ S\ne U).
+ \tag{P}\label{eq:poles-P}
+\]
+First give the nodes $i\in V$ weights
+$a_i=1/|P'(r_i)|$, where $P(z)=\prod_{i=1}^N(z-r_i)$.
+All these derivatives have the same sign because the indices have
+the same parity. Since $P'(r_i)=p_K(r_i)p_V'(r_i)$ there,
+$M_j(K)$ is, up to a common sign,
+$\sum_{i\in V}r_i^j/p_V'(r_i)=0$ for $0\le j<\ell$. This identity
+follows by comparing leading coefficients in Lagrange interpolation
+on $\ell+1$ nodes.
+
+Next solve $M_j(U)=0$ for $0\le j<\ell$ using the weights on $K$.
+The coefficient matrix has full row rank by column scaling of a
+Vandermonde matrix. Its kernel contains a vector strictly positive
+at every site of $K$. Indeed the nodes of $U$ cut the line into
+$\ell+1$ intervals, each containing a node of $K$. Choose one such
+node per interval, making a set $W$. The vector with entries
+\[
+ \frac{1}{p_U(r_i)p_W'(r_i)}\quad(i\in W)
+\]
+and zero elsewhere on $K$ is in the kernel by the same interpolation
+identity. Its displayed entries are positive by interlacing. Summing
+over choices covers $K$. Adding a sufficiently large multiple to
+any solution gives strictly positive weights.
+
+To avoid the other moment zeros, fix an $\ell$-set $S\ne U$.
+If the linear part of $M_0(S)$ vanished on that kernel, the row
+$(p_S(r_i))_{i\in K}$ would be a linear combination of the constraint
+rows. Hence $p_S(r_i)=p_U(r_i)Q(r_i)$ for $i\in K$ with $\deg Q<\ell$.
+The difference has degree at most $2\ell-1$ and $2\ell$ roots. The
+identity would imply $S=U$. Thus every forbidden zero is a proper
+affine hyperplane, and their finite union cannot cover the relatively
+open positive solution set. This proves \eqref{eq:poles-P} for $N$ sites.
+
+If $n>N$, add the remaining sites with small positive weights.
+Restore $M_j(K)=0$ by adjustments on $U$ and $M_j(U)=0$ by adjustments
+on any $\ell$ sites in $K$, for $0\le j<\ell$. Both systems are
+invertible scaled Vandermonde systems, and each adjustment leaves
+the other system unchanged. In avoiding forbidden hyperplanes on
+the original affine space, include \emph{all} $\ell$-sets $S\ne U$
+in the enlarged set from the outset, with zero weights provisionally
+assigned to the extra nodes. The polynomial argument on $K$ is
+unchanged. Continuity now preserves positivity and nonvanishing.
+With rational sites every step can use rational weights by density
+in a rational affine space. Clear denominators at the end.
+
+Finally $m_\ell=\nu(U)=\ell$ and every other $\ell$-set has order zero.
+Any list missing $U$ loses $\ell$ there. If the list passes through $U$,
+its $2\ell$-set is $U\cup B$ with $|B|=\ell$ and $B\cap U=\varnothing$.
+Since $p_B-p_U$ has degree less than $\ell$,
+\[
+ M_0(U\cup B)=\sum_i a_i p_U(r_i)p_B(r_i)
+             =\sum_i a_i p_U(r_i)^2>0.
+\]
+But $m_{2\ell}\ge\nu(K)\ge\ell$, so that list loses at least $\ell$
+at the second budget. This proves sharpness.
+\end{proof}
+
+
+\section{The degree deficit and the optimal list}
+Let $\Lambda(h)=\sum_i a_i h(r_i)$. For $|S|=k$, integrate the
+Lagrange interpolant of $h$ on $S$ against $\Lambda$, obtaining a rule
+$Q_S$ with weights $\Lambda(\ell_i)$, where $\ell_i$ is the cardinal
+polynomial for $i\in S$. Write $\tau(S)$ for its polynomial degree of
+exactness. A node in $S$ counts towards the budget even if its induced
+weight is zero.
+
+\begin{corollary}[Exactness on a prescribed pool]
+For every nonempty proper $S$ one has $\tau(S)=k+\nu(S)-1$. Consequently
+\[
+ \min_\pi\max_{1\le k<n}
+ \left(\max_{|S|=k}\tau(S)-\tau(S_k^\pi)\right)=L .
+\]
+For every fixed pool the largest possible value over all positive
+source measures with full support is $\lfloor(n-1)/3\rfloor$.
+\end{corollary}
+\begin{proof}
+Write $h=p_S q+r$ with $\deg r<k$. Then $Q_S(h)=\Lambda(r)$,
+so $\Lambda(h)-Q_S(h)=\Lambda(p_S q)$. This vanishes for $\deg q<\nu(S)$
+and fails for $q(z)=z^{\nu(S)}$. Subtracting the exactness degrees
+cancels $k-1$ at each fixed budget. Apply Theorem~\ref{thm:poles-sharp}.
+\end{proof}
+
+\paragraph{Exact computation and generic behavior.}
+Set $F(\varnothing)=0$. For each nonempty proper subset calculate
+\[
+ F(S)=\max\{b(S),\min_{i\in S}F(S\setminus\{i\})\}.
+\]
+Conditioning on the last added index proves the recurrence. The minimum
+of $F$ over sets of size $n-1$ is $L$. It uses at most $n2^n$ predecessor
+comparisons after the moment orders are known. For fixed sites every
+condition $M_0(S)=0$ is a proper hyperplane in the unrestricted weight
+space. Off this finite union $L=0$. The sharp divergence is consequently
+exceptional in weight space, although it can occur on any site set.
+
+
+An optimal list in the exponent sense can be recovered by saving a
+minimizing predecessor at each step and appending the last unused
+index. Among ties this procedure can be refined by a second pass
+restricted to $b(S)\le L$. Assign a cost $c(S)/c_{|S|}^*$ to states
+with $b(S)=L$ and zero to the others. The same bottleneck recurrence
+then gives $C_*$, provided the continuous distances in
+Lemma~\ref{lem:poles-dist} are available.
+
+\section{The sharp exponent for reverse greedy deletion}
+Start with all factors. At each step remove the factor that leaves the
+smallest error after refitting to $f_\eta$. Ties may be broken in any
+way. Reading the retained sets in increasing order gives a list.
+
+\begin{theorem}\label{thm:greedy}
+Let $d=\lfloor(n-1)/2\rfloor$. The worst relative error of any such list
+is $O(\eta^{-d})$ for fixed data. On any pool of $n$ distinct sites,
+positive weights can be chosen so that every reverse greedy list has
+relative error $\asymp\eta^{-d}$, while the best ordering has bounded
+relative error. For rational sites the weights can be positive integers.
+\end{theorem}
+\begin{proof}
+The upper bound holds for every list because
+$b(S)\le\min(|S|,n-|S|-1)\le d$. The case $n=2$ is immediate.
+For $d\ge1$ take $U=\{2,4,\ldots,2d\}$. On the complement give each
+site positive mass by summing the interlacing vectors
+$1/(p_U(r_i)p_W'(r_i))$ from the proof of Theorem~\ref{thm:poles-sharp}.
+Here $W$ ranges over all selections of one complementary site from each
+of the $d+1$ intervals cut by $U$, including both unbounded intervals.
+Every mass is positive and the first $d$ moments for $U$ vanish.
+Fix these complementary masses once and for all.
+
+Let $P(z)=\prod_{i=1}^n(z-r_i)$ and choose the remaining masses by
+\[
+ a_{2j}=\frac{u^{-j}}{|P'(r_{2j})|},\qquad 1\le j\le d ,
+\]
+with $u$ a sufficiently large positive integer. They do not affect
+$M_j(U)$. For each $S$ missing an element of $U$, $M_0(S)$ is a
+nonzero polynomial in $u^{-1}$, since each omitted even site
+contributes its own nonzero power. A single choice of $u$ avoids
+the finitely many roots. Thus $\nu(S)=0$ whenever $U\nsubseteq S$.
+
+For a superset $S$ of $U$ with $k=|S|\le2d$, write
+$p_S=p_U p_{S\setminus U}$. The moments up to order $2d-k-1$
+vanish and the next one is $M_d(U)=\sum_i a_i p_U(r_i)^2>0$,
+by monicity. Thus $\nu(S)=2d-k$. For $k>2d$ the general upper
+bound gives zero. Every ordering whose first $d$ entries are $U$
+therefore attains $m_k$ at every proper size.
+
+For a single deletion of $i$, the leading constant in
+Lemma~\ref{lem:poles-dist} is $d_{n-1,0}a_i|P'(r_i)|$.
+For large $u$ its unique minimum occurs at $i=2d$. Every reverse
+greedy run therefore loses that site at its first step when $\eta$
+is small enough. Its $d$-set has order zero, while $\nu(U)=d$.
+This proves the lower bound independently of later choices.
+All operations preserve rationality for rational sites, and a common
+rescaling clears denominators.
+\end{proof}
+
+\paragraph{Smallest example.}
+For three sites $-1,0,1$ with unit weights, deleting $0$ first
+is uniquely optimal at size two for small $\eta$. Indeed
+$|M_0|$ is then $1$, versus $2$ for either other deletion.
+At size one only the singleton $\{0\}$ has $\nu=1$, by symmetry and
+the nonzero second moment. Reverse greedy deletion is now forced to lose
+a factor of order $\eta^{-1}$, although an ordering starting with $0$
+has bounded loss. This example uses refitting at every step.
+
+\section{A uniform estimate when cancellations are approximate}
+At a finite separation, retaining several moments gives a bound
+uniform even if offsets or weights depend on $\eta$.
+\begin{proposition}\label{prop:finite}
+Fix $n$ and $R>0$. For $|r_i|\le R$ and $0<\eta R\le1/2$, uniformly
+in the positive weights and nonempty proper subsets,
+\[
+ E_\eta(S)\asymp_n \eta^k\max_{0\le j<n-k} \eta^j|M_j(S)|.
+\]
+The constants depend only on $n$. No lower bound on the gaps between
+sites enters this estimate.
+\end{proposition}
+\begin{proof}
+Write $l=n-k$, $B(y)=\prod_{i\notin S}(y+\eta r_i)$, and
+$A(y)=B(y)\sum_i a_i p_S(r_i)/(y+\eta r_i)$, where terms with
+$i\in S$ are omitted. Thus $\deg A<l$. Polynomial division as in
+Lemma~\ref{lem:poles-dist} reduces $E_\eta(S)/\eta^k$ to
+\[
+ \inf_{\deg H<k}\left\|(A-BH)/(D_SB)\right\|_{\infty,[1,5]} .
+\]
+All factors are between $1/2$ and $11/2$. On polynomials of degree below
+$n$, the uniform norm and maximum coefficient norm are equivalent.
+The remainder map modulo the monic $B$ is uniformly bounded on this
+space since its matrix entries are polynomials in the bounded coefficients
+of $B$. Applied to $A-BH$ it gives $A$. Taking $H=0$ for the converse
+shows that the infimum is comparable to the coefficient norm of $A$.
+
+At infinity $A/B$ has Laurent coefficients $(-\eta)^jM_j(S)$ at
+$y^{-j-1}$. Multiplying by $B$ maps the first $l$ such coefficients
+to the descending coefficient vector of $A$ by a unit lower triangular
+matrix with bounded entries. Its inverse is uniformly bounded as well.
+\end{proof}
+
+\section{An arithmetic perturbation on four sites}
+
+Let $T_{0,b}(u,v)=(v-u)/(1+buv)$, $0<b<1$ and $c=2/(1-b)$.
+The sites $(-1,0,1,c)$ satisfy $T_{0,b}=1$ on consecutive pairs.
+For a reduced rational $b=p/q$ with $q>0$, use height $\max(|p|,q)$. Fix $b_*\in(0,1)$, let $c_*=2/(1-b_*)$ and keep the weights
+$(1+c_*,c_*^2-1,1,1)$ fixed as $b$ varies. At $b=b_*=1/4$ the
+sites are $(-1,0,1,8/3)$ and the weights are proportional to
+$(33,55,9,9)$.
+
+\begin{proposition}\label{prop:poles-detuning}
+For $\eta>0$ small and $\Delta=|b-b_*|$ small, uniformly in both,
+\[
+ \mathcal R_\eta\asymp(\eta+\Delta)^{-1}.
+\]
+At $\Delta=0$, four sites are minimal for divergent best-list loss
+in this fixed-site model. If $b_*$ is a quadratic irrational and
+$b$ is restricted to nearby rationals of reduced height at most $H$,
+then for large $H$ the maximum price is
+$\asymp\min(\eta^{-1},H^2)$. Only the parameter $b$ is height bounded.
+\end{proposition}
+
+\begin{proof}
+At the reference parameter the raw moments $\mu_j=\sum_i a_i r_i^j$
+satisfy $\mu_1=0$ and $\mu_2=\mu_0$. Thus only site $0$ among singletons
+and only $\{-1,1\}$ among pairs have $M_0=0$. For the latter statement
+use $M_0(\{r_i,r_j\})=\mu_0(1+r_i r_j)$ in site notation.
+Their respective first moments $M_1$ equal $\mu_2$ and $c_*^3-c_*$.
+All triples omit a single site and have $M_0\ne0$.
+
+When $b$ varies, the two special zeroth moments are $c-c_*$ and
+$c^2-c_*^2$, both comparable in magnitude to $\Delta$. The quotient calculation in Lemma~\ref{lem:poles-dist} now has leading terms
+$M_0/y-\eta M_1/y^2+O(\eta^2)$ after removal of $(-\eta)^k$.
+The classes of $1/y$ and $1/y^2$ modulo polynomials of degree
+$\le k-1$ are independent, so the norm of their combination is
+comparable to $|M_0|+\eta|M_1|$. The same conclusion follows directly from Proposition~\ref{prop:finite}. The two exceptional errors are
+therefore comparable to $\eta^k(\Delta+\eta)$, all other errors
+to $\eta^k$. Every list misses at least one exceptional set.
+The minimality assertion follows from Theorem~\ref{thm:poles-sharp}.
+For a quadratic irrational the smallest distance to a rational of
+height at most $H$ is comparable to $H^{-2}$. The lower estimate
+follows by evaluating the quadratic minimal polynomial, and the
+upper estimate by taking a convergent with denominator comparable
+to $H$ using bounded partial quotients. Substitution proves the claim.
+\end{proof}
+
+\section{Exact finite checks}
+The script \texttt{poles\_check.py} verifies the four-site case and
+constructs positive integer weights on the first $n$ sites
+$r_i=(i-1)/i$ for $2\le n\le13$. These satisfy
+$(r_{i+1}-r_i)/(1-2r_i+r_ir_{i+1})=1/2$. It checks all 16,370 proper
+nonempty subsets across these examples using exact moments, computes $L$ by the recurrence,
+and also enumerates all orderings through $n=7$. The worst exponents
+recovered for $n=4,7,10,13$ are $1,2,3,4$. These finite tests check
+the construction and optimization. The passage to a continuum of
+refitted numerators follows from Lemma~\ref{lem:poles-dist}.
+
+A second program, \texttt{greedy\_check.py}, constructs the reverse
+deletion examples on the same rational orbit for $3\le n\le13$.
+It checks the unique first deletion, the orders of all 16,354 proper
+nonempty subsets across those instances, and the compatible chain
+through $U$. The finite tests use integer arithmetic after clearing
+denominators. No numerical search over $\eta$ is required.
+
+\fig{ordering.pdf}{Left, the two worst exponents, with points from the
+two constructions. The weights in the two families differ. Right, the
+two sets $U$ and $K$ for $n=7$ in Theorem~\ref{thm:poles-sharp}.
+The budget-four set misses both sites selected at budget two.}{fig:lists}

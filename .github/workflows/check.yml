@@ -1,0 +1,35 @@
+name: Reproduce manuscript
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
+          python -m pip install -r requirements.txt
+      - name: Run tests, regenerate data and compile twice
+        run: python -B reproduce.py all
+      - name: Retain the rebuilt results
+        uses: actions/upload-artifact@v4
+        with:
+          name: nested-rational-approximation
+          path: |
+            build/*.pdf
+            build/data/*.csv
+            build/data/replay.log
+          if-no-files-found: error
